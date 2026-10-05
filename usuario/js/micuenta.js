@@ -236,7 +236,7 @@ window.MiCuenta = (function () {
     const line = () => { pdf.setDrawColor(210,210,210); pdf.line(24, y, W-24, y); };
 
     // Cabecera marca
-    center('MercaDate', 20, true, [255,138,0]); y += 18;
+    center('UBYCo', 20, true, [255,138,0]); y += 18;
     center('Boleta Virtual', 10, false, [120,120,120]); y += 22;
     line(); y += 22;
 
@@ -282,7 +282,7 @@ window.MiCuenta = (function () {
 
     // Pie (sin GPS, como exige el reporte)
     pdf.setFont('helvetica','normal'); pdf.setFontSize(8); pdf.setTextColor(150,150,150);
-    pdf.text('Comprobante generado por MercaDate', W/2, y, { align:'center' }); y += 12;
+    pdf.text('Comprobante generado por UBYCo', W/2, y, { align:'center' }); y += 12;
     pdf.text('Válido para garantías y rendiciones personales', W/2, y, { align:'center' });
 
     pdf.save('Boleta_' + (t.numero_boleta || 'mercadate') + '.pdf');
@@ -939,7 +939,7 @@ window.MiCuenta = (function () {
       return `
         <div class="mc-bubble-row ${esAdmin ? 'admin' : 'yo'}">
           <div class="mc-bubble ${esAdmin ? 'admin' : 'yo'}">
-            <div class="mc-bubble-autor">${escHtml(m.autor_nombre || (esAdmin ? 'Soporte MercaDate' : 'Tú'))}</div>
+            <div class="mc-bubble-autor">${escHtml(m.autor_nombre || (esAdmin ? 'Soporte UBYCo' : 'Tú'))}</div>
             <div>${escHtml(m.contenido)}</div>
           </div>
         </div>`;

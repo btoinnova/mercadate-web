@@ -7,11 +7,11 @@
 -->
 <html lang="es">
 <head>
-  <script>window.MD_APP_VERSION = 8;</script>
-  <script src="beta-shim.js?v=8"></script>
+  <script>window.MD_APP_VERSION = 9;</script>
+  <script src="beta-shim.js?v=9"></script>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Ápale! — Portal Comercio</title>
+<title>UBYCo — Portal Comercio</title>
 <link rel="stylesheet" href="vendor/fonts/fonts.css?v=20260628-vendor"/>
 <link rel="stylesheet" href="comercio/css/styles.css?v=20260721-dlv1"/>
 <link rel="stylesheet" href="comercio-v6/css/comercio-formal.css?v=20260929-icono"/>
@@ -58,7 +58,7 @@
   <div class="login-card">
     <div class="login-header">
       <img src="img/Logo_MercaDate/Logo_MercaDate1.png" alt="MercaDate" style="height:54px;width:54px;object-fit:contain;display:block;margin:0 auto 8px;border-radius:12px" onerror="this.style.display='none'">
-      <div class="logo-txt">Ápale<em>!</em></div>
+      <div class="logo-txt">UBY<em>Co</em></div>
       <div style="font-size:12px;color:var(--muted,#94a3b8);margin:2px 0 10px">El mejor precio, a la vuelta de la esquina</div>
       <h2>Portal del Comercio</h2>
       <p>Ingresa para gestionar tu negocio</p>
@@ -93,7 +93,7 @@
   <div class="login-card">
     <div class="login-header">
       <img src="img/Logo_MercaDate/Logo_MercaDate1.png" alt="MercaDate" style="height:54px;width:54px;object-fit:contain;display:block;margin:0 auto 8px;border-radius:12px" onerror="this.style.display='none'">
-      <div class="logo-txt">Ápale<em>!</em></div>
+      <div class="logo-txt">UBY<em>Co</em></div>
       <h2>Crear nueva contraseña</h2>
       <p>Portal del Comercio</p>
     </div>
@@ -112,7 +112,7 @@
 <div id="selectLocalScreen">
   <div class="login-card" style="max-width:520px">
     <div class="login-header">
-      <div class="logo-txt">Ápale<em>!</em></div>
+      <div class="logo-txt">UBY<em>Co</em></div>
       <h2 id="selectTitle">Selecciona tu Local</h2>
       <p>Elige el local que deseas administrar</p>
     </div>
@@ -125,7 +125,7 @@
 <div id="registerScreen">
   <div class="login-card">
     <div class="login-header">
-      <div class="logo-txt">Ápale<em>!</em></div>
+      <div class="logo-txt">UBY<em>Co</em></div>
       <h2>Crear Cuenta</h2>
       <p>Tu primer local empieza con plan Gratuito</p>
     </div>
@@ -361,7 +361,7 @@
     <input type="text" id="regUser" class="login-input" placeholder="Nombre de usuario"/>
     <label>Contraseña * <span style="color:var(--muted);font-weight:400;text-transform:none">(mínimo 6)</span></label>
     <input type="password" id="regPass" class="login-input" placeholder="••••••••"/>
-    <label>WhatsApp del Administrador * <span style="color:var(--muted);font-weight:400;text-transform:none">(para contacto MercaDate, no se mostrará a clientes)</span></label>
+    <label>WhatsApp del Administrador * <span style="color:var(--muted);font-weight:400;text-transform:none">(para contacto UBYCo, no se mostrará a clientes)</span></label>
     <input type="text" id="regWspAdmin" class="login-input" placeholder="+56 9 1234 5678"/>
     <button class="btn btn-primary" style="width:100%;justify-content:center;padding:14px" onclick="auth.registrar()">Crear Cuenta</button>
     <div class="login-footer">¿Ya tienes cuenta? <a onclick="auth.mostrarLogin()">Inicia sesión</a></div>
@@ -374,7 +374,7 @@
     <aside class="sidebar">
       <!-- Cabecera fija -->
       <div class="side-head">
-        <div class="logo">Ápale<em>!</em></div>
+        <div class="logo">UBY<em>Co</em></div>
         <div class="logo-context" id="sideLocalName" onclick="app.mostrar('locales')" title="Ver todos mis locales">📍 Cargando...</div>
 
         <!-- Fila de acciones del local: estado + vista pública (compacto) -->
@@ -410,7 +410,7 @@
         <div class="side-sep"></div>
         <button class="nav-btn" id="nav-cuenta" onclick="app.mostrar('cuenta')"><svg class="cv6-ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Configuración</button>
         <button class="nav-btn nav-btn-sm" onclick="window.open('legal/terminos.html','_blank')"><svg class="cv6-ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>Términos</button>
-        <button class="nav-btn nav-btn-sm" onclick="window.open('legal/acerca-comercio.html','_blank')"><svg class="cv6-ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Acerca de Mercadate</button>
+        <button class="nav-btn nav-btn-sm" onclick="window.open('legal/acerca-comercio.html','_blank')"><svg class="cv6-ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Acerca de UBYCo</button>
 
       </nav>
 
@@ -428,7 +428,7 @@
     <div class="cv6-topbar-mobile">
       <img src="comercio-v6/img/icono-app.png" alt="" onerror="this.style.display='none'">
       <div class="cv6-topbar-txt">
-        <span class="logo">Ápale<em>!</em></span>
+        <span class="logo">UBY<em>Co</em></span>
         <span class="cv6-topbar-slogan">El mejor precio, a la vuelta de la esquina</span>
       </div>
     </div>
@@ -594,7 +594,7 @@
             <div style="font-size:18px;font-weight:700;margin-bottom:16px" id="cuentaUsuario">—</div>
             <div style="font-size:13px;color:var(--muted);margin-bottom:6px">Locales registrados</div>
             <div style="font-size:18px;font-weight:700;margin-bottom:16px" id="cuentaLocalesCount">—</div>
-            <label>WhatsApp del Administrador <span style="color:var(--muted);font-weight:400;text-transform:none">(privado, para contacto con MercaDate)</span></label>
+            <label>WhatsApp del Administrador <span style="color:var(--muted);font-weight:400;text-transform:none">(privado, para contacto con UBYCo)</span></label>
             <div style="display:flex;gap:10px">
               <input type="text" id="cuentaWspAdmin" placeholder="+56 9 1234 5678"/>
               <button class="btn btn-primary btn-sm" onclick="cuenta.guardarWspAdmin()">Guardar</button>
@@ -633,7 +633,7 @@
           <div class="cuenta-card" style="grid-column:1/-1;background:linear-gradient(135deg,rgba(59,130,246,0.06),rgba(59,130,246,0.02));border-color:#3b82f6">
             <h4>❓ Centro de Ayuda</h4>
             <p style="font-size:13px;color:var(--muted);margin-bottom:12px">
-              ¿Necesitas ayuda con la app? ¿Tienes sugerencias o problemas técnicos? Comunícate directamente con el equipo de MercaDate.
+              ¿Necesitas ayuda con la app? ¿Tienes sugerencias o problemas técnicos? Comunícate directamente con el equipo de UBYCo.
             </p>
             <button class="btn btn-primary" onclick="cuenta.abrirAyuda()" style="background:#3b82f6;border-color:#3b82f6">
               ❓ Abrir Centro de Ayuda
@@ -644,7 +644,7 @@
 
       <!-- ═══ ALERTAS ═══ -->
       <section id="mensajes" class="section">
-        <div class="page-header"><h2>Mensajes</h2><p>Conversaciones con el equipo de MercaDate. Responde aquí para mantener el hilo.</p></div>
+        <div class="page-header"><h2>Mensajes</h2><p>Conversaciones con el equipo de UBYCo. Responde aquí para mantener el hilo.</p></div>
         <div class="cmsg-layout">
           <div class="cmsg-list" id="cmsgList"><div class="cmsg-empty">Cargando…</div></div>
           <div class="cmsg-thread" id="cmsgThread">
@@ -667,7 +667,7 @@
       </section>
 
       <section id="delivery" class="section">
-        <div class="page-header"><h2>Delivery</h2><p>Configura tu despacho y gestiona los pedidos. El reparto y el cobro son tuyos: MercaDate es el canal.</p></div>
+        <div class="page-header"><h2>Delivery</h2><p>Configura tu despacho y gestiona los pedidos. El reparto y el cobro son tuyos: UBYCo es el canal.</p></div>
         <div class="card">
           <h3 style="margin-top:0">Configuración</h3>
           <div id="dlvConfig"><div class="dlv-empty">Cargando…</div></div>
@@ -1083,7 +1083,7 @@
     <!-- Tarjeta imprimible -->
     <div id="qrPrintCard" style="background:#fff;border-radius:16px;padding:0;margin:16px auto;max-width:340px;border:2px solid #FF8A00;overflow:hidden">
       <div style="background:#FF8A00;padding:12px 16px;text-align:center">
-        <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:22px;color:#fff;letter-spacing:-0.01em">📍 Ápale!</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:22px;color:#fff;letter-spacing:-0.01em">📍 UBYCo</div>
         <div style="font-size:11px;color:rgba(255,255,255,0.92);font-weight:600;margin-top:2px">El mejor precio a la vuelta de la esquina</div>
       </div>
       <div style="padding:18px 24px 24px">
@@ -1094,7 +1094,7 @@
         <div style="font-weight:700;font-size:13px;color:#FF8A00;margin-top:14px">📲 Escanea para registrar tu visita</div>
         <div style="font-size:10px;color:#94a3b8;margin-top:4px" id="qrCodigo">—</div>
         <div style="border-top:1px solid #f1f1f1;margin-top:14px;padding-top:10px">
-          <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:13px;color:#FF8A00">📍 Ápale!</div>
+          <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:13px;color:#FF8A00">📍 UBYCo</div>
           <div style="font-size:9px;color:#cbd5e1;margin-top:2px">Descarga la app y descubre los mejores precios</div>
         </div>
       </div>
@@ -1114,7 +1114,7 @@
     <div class="modal-sub" id="conflictoTxt"></div>
     <div style="background:#fef3c7;border:1px solid #fde68a;border-radius:8px;padding:14px;margin-bottom:18px;font-size:13px;color:#92400e">
       Si eres el dueño del comercio existente, debes iniciar sesión con esa cuenta.<br>
-      Si es un comercio diferente que casualmente tiene el mismo nombre, puedes crearlo igualmente. Notificaremos al equipo de MercaDate para revisión.
+      Si es un comercio diferente que casualmente tiene el mismo nombre, puedes crearlo igualmente. Notificaremos al equipo de UBYCo para revisión.
     </div>
     <div style="display:flex;gap:12px;justify-content:flex-end">
       <button class="btn btn-ghost" onclick="app.cerrarModal('conflictoModal')">Cancelar</button>

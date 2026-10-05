@@ -131,7 +131,7 @@ window.locales = (function () {
     app.cerrarModal('conflictoModal');
     STATE.conflictoPayload = null;
     if (r.ok && r.data?.success) {
-      toast('Local creado. El equipo de MercaDate revisará el caso.', 'ok');
+      toast('Local creado. El equipo de UBYCo revisará el caso.', 'ok');
       // Si estaba en registro, ir a login
       if (!STATE.owner) {
         ['regLocalNombre','regLocalDir','regLocalComuna','regUser','regPass','regWspAdmin'].forEach(id => $(id) && ($(id).value = ''));
@@ -383,7 +383,7 @@ window.locales = (function () {
         ctx.fillText($('qrCodigo').textContent || '', W/2, 404);
         ctx.fillStyle = '#cbd5e1';
         ctx.font = '10px Inter, sans-serif';
-        ctx.fillText('Ápale! · El mejor precio a la vuelta de la esquina', W/2, 510);
+        ctx.fillText('UBYCo · El mejor precio a la vuelta de la esquina', W/2, 510);
         resolve(canvas);
       };
 

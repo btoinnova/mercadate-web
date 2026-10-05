@@ -150,7 +150,7 @@ window.Carrito = (function () {
     );
     const u = user();
     const saludo = u && u.nombre ? `Hola, soy ${u.nombre}.` : 'Hola.';
-    const mensaje = `${saludo} Te escribo desde MercaDate para consultar por:\n\n${lineas.join('\n')}\n\nTotal: ${window.formatoCLP(grupo.subtotal)}\n\n¿Tienen disponibilidad?`;
+    const mensaje = `${saludo} Te escribo desde UBYCo para consultar por:\n\n${lineas.join('\n')}\n\nTotal: ${window.formatoCLP(grupo.subtotal)}\n\n¿Tienen disponibilidad?`;
     const tel = String(grupo.local_whatsapp).replace(/\D/g, '');
     window.open(`https://wa.me/${tel}?text=${encodeURIComponent(mensaje)}`, '_blank', 'noopener,noreferrer');
   }

@@ -164,7 +164,7 @@
       <div style="max-width:360px;width:100%;background:linear-gradient(180deg,#161f30,#0e1726);border:1px solid #243044;border-radius:20px;padding:24px 22px;box-shadow:0 18px 60px rgba(0,0,0,.55);text-align:center;font-family:inherit">
         <div style="font-size:40px;line-height:1">🏪</div>
         <h3 style="margin:8px 0 4px;font-size:19px;font-weight:800;color:#fff">¿Tienes un negocio en el barrio?</h3>
-        <p style="margin:0 0 16px;font-size:13.5px;color:#9aa6b8;line-height:1.5">Tus vecinos ya están buscando lo que vendes. Súmate gratis y aparece en MercaDate — sé de los primeros de tu zona.</p>
+        <p style="margin:0 0 16px;font-size:13.5px;color:#9aa6b8;line-height:1.5">Tus vecinos ya están buscando lo que vendes. Súmate gratis y aparece en UBYCo — sé de los primeros de tu zona.</p>
         <div style="display:flex;flex-direction:column;gap:8px;text-align:left;background:#0c1320;border:1px solid #223;border-radius:12px;padding:13px 14px;margin-bottom:18px">${benef}</div>
         <a href="${url}" target="_blank" rel="noopener" onclick="_cerrarInvitacionComercio()" style="display:block;padding:13px;border-radius:12px;font-weight:800;font-size:14px;text-decoration:none;background:linear-gradient(130deg,#ff9a3c,#f0801a);color:#0e1117;box-shadow:0 6px 18px rgba(240,128,26,.35)">Quiero sumar mi negocio →</a>
         <button onclick="_cerrarInvitacionComercio()" style="margin-top:10px;background:none;border:none;color:#7c879b;font-size:13px;font-family:inherit;cursor:pointer">Ahora no</button>
@@ -943,7 +943,7 @@
       limpiarMarcadores();
       actualizarConteo(0, false);
       dom.resultsList.innerHTML = `<div class="empty-state">
-        <div class="es-title"><span class="es-icon">🗺️</span> Bienvenido a MercaDate</div>
+        <div class="es-title"><span class="es-icon">🗺️</span> Bienvenido a UBYCo</div>
         <div class="es-steps">
           <div class="es-step"><div class="es-num">1</div><span>Selecciona una categoría en la barra superior (⛽ Combustibles, 🏪 Almacenes, 🍴 Gastronomía, etc.)</span></div>
           <div class="es-step"><div class="es-num">2</div><span>Presiona el botón <strong style="color:var(--calipso)">📍 Activar GPS</strong> para ver comercios cercanos a tu ubicación</span></div>
@@ -1186,11 +1186,11 @@
         <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:21px;
                     background:linear-gradient(130deg,#f0b429,#f5c64d);
                     -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-                    background-clip:text;margin-bottom:14px">MercaDate</div>
+                    background-clip:text;margin-bottom:14px">UBYCo</div>
         <div style="font-size:34px;margin-bottom:8px">📄</div>
         <h3 style="color:#fff;font-size:16px;margin:0 0 10px">Términos y Condiciones</h3>
         <p style="color:#94a3b8;font-size:12.5px;line-height:1.55;margin:0 0 14px">
-          Para usar MercaDate necesitas aceptar nuestros Términos y Condiciones de Uso
+          Para usar UBYCo necesitas aceptar nuestros Términos y Condiciones de Uso
           (versión ${TYC_VERSION}). Resumen: la plataforma conecta usuarios con comercios locales
           y muestra precios de combustibles con fines informativos; cada comercio es responsable
           de su contenido, y tus datos se tratan según nuestra política de privacidad.
@@ -1208,7 +1208,7 @@
                  onchange="document.getElementById('tycBtn').disabled=!this.checked;
                            document.getElementById('tycBtn').style.opacity=this.checked?'1':'.45'">
           <span style="font-size:12.5px;color:#cbd5e1;line-height:1.5">
-            He leído y acepto los Términos y Condiciones de Uso de MercaDate (versión ${TYC_VERSION}).
+            He leído y acepto los Términos y Condiciones de Uso de UBYCo (versión ${TYC_VERSION}).
           </span>
         </label>
         <button id="tycBtn" onclick="window._aceptarTyC()" disabled
@@ -1294,14 +1294,14 @@
         <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:22px;
                     background:linear-gradient(130deg,#f0b429,#f5c64d);
                     -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-                    background-clip:text;margin-bottom:4px">MercaDate</div>
+                    background-clip:text;margin-bottom:4px">UBYCo</div>
         <div style="font-size:11.5px;color:#94a3b8;margin-bottom:18px">
           El mejor precio, a la vuelta de la esquina
         </div>
         <div style="font-size:38px;margin-bottom:10px">📍</div>
         <h3 style="color:#fff;font-size:16px;margin:0 0 10px">¿Permitir acceso a tu ubicación?</h3>
         <p style="color:#94a3b8;font-size:13px;line-height:1.5;margin:0 0 22px">
-          MercaDate usa tu ubicación para mostrarte los mejores precios de combustibles
+          UBYCo usa tu ubicación para mostrarte los mejores precios de combustibles
           y comercios <strong style="color:#e2e8f0">cerca de donde estás</strong>.
           Tu ubicación nunca se almacena.
         </p>
@@ -1467,7 +1467,7 @@
       <div class="nivel-popup-card" style="top:50%;left:50%;right:auto;transform:translate(-50%,-50%);width:340px;padding:0;overflow:hidden">
         <div style="background:linear-gradient(135deg,#a855f7,#7c3aed);padding:22px 24px 18px;text-align:center">
           <div style="font-size:32px;margin-bottom:6px">🎙️</div>
-          <div style="font-weight:800;font-size:18px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,0.3)">¡Bienvenido a MercaDate!</div>
+          <div style="font-weight:800;font-size:18px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,0.3)">¡Bienvenido a UBYCo!</div>
           <div style="font-size:12.5px;color:#fff;opacity:0.92;margin-top:6px;font-weight:500">Tienes <strong>48 horas de acceso completo</strong> gratis</div>
         </div>
         <div style="padding:14px 18px;display:flex;flex-direction:column;gap:8px">
@@ -2836,7 +2836,7 @@
           <div class="es-step"><div class="es-num">1</div>
           <span>${(query||subcat)
             ? 'Prueba otra palabra clave o quita el filtro de subcategoría'
-            : 'Este comercio aún no ha cargado su inventario en MercaDate. Puede hacerlo desde el portal de comercios.'
+            : 'Este comercio aún no ha cargado su inventario en UBYCo. Puede hacerlo desde el portal de comercios.'
           }</span></div>
         </div>
       </div>`;
@@ -3164,12 +3164,12 @@
   }
 
   window._contactarPaseador = (tel, email, nombre) => {
-    const msg = `Hola ${nombre}, te encontré en MercaDate y me gustaría contratar tus servicios de paseo.`;
+    const msg = `Hola ${nombre}, te encontré en UBYCo y me gustaría contratar tus servicios de paseo.`;
     if(tel) {
       const cleanTel = tel.replace(/\s/g,'').replace('+56','56');
       window.open(`https://wa.me/${cleanTel}?text=${encodeURIComponent(msg)}`, '_blank');
     } else if(email) {
-      window.location.href = `mailto:${email}?subject=Consulta desde MercaDate&body=${encodeURIComponent(msg)}`;
+      window.location.href = `mailto:${email}?subject=Consulta desde UBYCo&body=${encodeURIComponent(msg)}`;
     } else {
       mostrarToast('Sin datos de contacto disponibles');
     }
@@ -3786,7 +3786,7 @@
 
     // Disparador 1: nivel 1 + 7 días de uso
     if (nivel === 1 && diasPasados >= 7 && !localStorage.getItem('md_rating_n1_done')) {
-      setTimeout(() => _mostrarRatingPopup(1, '¿Cómo va tu primera semana?', 'Llevas 7 días usando MercaDate'), 3000);
+      setTimeout(() => _mostrarRatingPopup(1, '¿Cómo va tu primera semana?', 'Llevas 7 días usando UBYCo'), 3000);
       return;
     }
     // Disparador 2: nivel 2 + usó alguna habilidad del nivel
@@ -3935,7 +3935,7 @@
     // Parsear: geo-precio://registrar?local=123
     const m = String(texto).match(/local=(\d+)/);
     if (!m) {
-      mostrarResultadoQR(false, '❌', 'Código no válido', 'Este QR no corresponde a un local de MercaDate.');
+      mostrarResultadoQR(false, '❌', 'Código no válido', 'Este QR no corresponde a un local de UBYCo.');
       return;
     }
     const localId = parseInt(m[1]);
@@ -5232,7 +5232,7 @@
     rail.appendChild(mothers);
     var toggle = document.createElement('button');
     toggle.id = 'mdRailToggle';
-    toggle.title = 'Menú MercaDate';
+    toggle.title = 'Menú UBYCo';
     toggle.textContent = '✦';
     rail.appendChild(toggle);
     document.body.appendChild(rail);
@@ -5334,7 +5334,7 @@
             cc.innerHTML = '<button onclick="document.getElementById(\'mdComercioCard\').style.display=\'none\';window._lilaAutoRestaurar&&window._lilaAutoRestaurar();" style="position:absolute;top:10px;right:12px;background:none;border:none;color:var(--text2,#8899b4);font-size:16px;cursor:pointer;line-height:1;padding:2px 4px">✕</button>' +
               '<div style="font-size:22px;margin-bottom:6px">🏪</div>' +
               '<div style="font-family:Inter,sans-serif;font-weight:800;font-size:16px;color:#18C7CE;margin-bottom:4px">Suma tu comercio</div>' +
-              '<div style="font-size:13px;color:var(--text2,#8899b4);line-height:1.5;margin-bottom:12px">Aparece en el mapa de MercaDate y llega a clientes de tu barrio que buscan lo que vendes.</div>' +
+              '<div style="font-size:13px;color:var(--text2,#8899b4);line-height:1.5;margin-bottom:12px">Aparece en el mapa de UBYCo y llega a clientes de tu barrio que buscan lo que vendes.</div>' +
               '<ul style="margin:0 0 14px 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px">' +
                 '<li style="font-size:12px;color:var(--text,#e2e8f0);display:flex;align-items:center;gap:7px"><span style="color:#F2B945;font-size:14px">✓</span> Perfil con horario, fotos y precios</li>' +
                 '<li style="font-size:12px;color:var(--text,#e2e8f0);display:flex;align-items:center;gap:7px"><span style="color:#F2B945;font-size:14px">✓</span> Clientes te encuentran en el mapa</li>' +
@@ -5358,7 +5358,7 @@
         }
         case 'compartir':
           if (navigator.share) {
-            navigator.share({ title:'MercaDate', text:'El precio más barato, a la vuelta de la esquina.', url: location.origin }).catch(function(){});
+            navigator.share({ title:'UBYCo', text:'El precio más barato, a la vuelta de la esquina.', url: location.origin }).catch(function(){});
           } else {
             try { navigator.clipboard.writeText(location.origin); mostrarToast('🔗 Enlace copiado'); } catch (_) {}
           }

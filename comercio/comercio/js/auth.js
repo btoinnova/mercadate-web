@@ -119,7 +119,7 @@ window.auth = (function () {
         <div style="font-size:32px;margin-bottom:8px">📄</div>
         <h3 style="color:var(--text,#e2e8f0);font-size:16px;margin:0 0 10px">Términos y Condiciones</h3>
         <p style="color:var(--muted,#94a3b8);font-size:12.5px;line-height:1.55;margin:0 0 12px;text-align:left">
-          Para operar tu comercio en MercaDate necesitas aceptar los Términos y Condiciones de Uso
+          Para operar tu comercio en UBYCo necesitas aceptar los Términos y Condiciones de Uso
           (versión ${TYC_VERSION}). Incluyen: el plan gratuito permanente y las membresías pagadas con
           <strong style="color:var(--text,#e2e8f0)">garantía de precio</strong> (tu valor mensual se respeta
           mientras mantengas tu plan), tu responsabilidad sobre el contenido que publicas, y las
@@ -134,7 +134,7 @@ window.auth = (function () {
                  onchange="document.getElementById('tycBtnCom').disabled=!this.checked;
                            document.getElementById('tycBtnCom').style.opacity=this.checked?'1':'.45'">
           <span style="font-size:12.5px;color:#cbd5e1;line-height:1.5">
-            He leído y acepto los Términos y Condiciones de Uso de MercaDate (versión ${TYC_VERSION}).
+            He leído y acepto los Términos y Condiciones de Uso de UBYCo (versión ${TYC_VERSION}).
           </span>
         </label>
         <button id="tycBtnCom" onclick="auth._aceptarTyC()" disabled

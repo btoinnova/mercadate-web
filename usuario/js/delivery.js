@@ -155,7 +155,7 @@ window.Delivery = (function () {
     return `<label class="dlv-tyc">
       <input type="checkbox" id="dlvTyc">
       <span>Acepto los <a href="legal/delivery-tos.html" target="_blank" rel="noopener">Términos del Servicio de Delivery</a>.
-      El comercio es responsable del producto y de la entrega; MercaDate es el canal.</span></label>`;
+      El comercio es responsable del producto y de la entrega; UBYCo es el canal.</span></label>`;
   }
   function confirmarHtml() {
     return `<button class="dlv-btn" onclick="Delivery.confirmar()">Confirmar pedido</button>
