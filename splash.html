@@ -3,8 +3,8 @@
      Pasa a index.html a los 6,5 s o al tocar. Logo e íconos: los actuales de usuario. -->
 <html lang="es">
 <head>
-  <script>window.MD_APP_VERSION = 9;</script>
-  <script src="beta-shim.js?v=9"></script>
+  <script>window.MD_APP_VERSION = 11;</script>
+  <script src="beta-shim.js?v=11"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
 <title>UBYCo — El mejor precio, a la vuelta de la esquina</title>
@@ -47,6 +47,10 @@
   html.noche .prog i{background:var(--ok)}
   @keyframes p{to{width:100%}}
   @media (prefers-reduced-motion:reduce){.prog i{animation:none;width:100%}}
+  /* By BTo Innova (regla de marca): texto "by" + logo sobre fondo claro, al pie */
+  .by{display:flex;align-items:center;justify-content:center;gap:.5em;margin:10px auto 0;padding:6px 14px;background:#FFFFFF;border-radius:12px;width:max-content}
+  .by span{font:400 15px system-ui,sans-serif;color:#4E5A6C}
+  .by img{height:34px;width:auto}
 </style>
 </head>
 <body>
@@ -74,6 +78,7 @@
   <a href="index.html" class="cta">Empezar</a>
   <a href="index.html?demo=1" class="cta-sec">🎙️ Ver demo con Lila</a>
   <div class="prog"><i></i></div>
+  <div class="by"><span>by</span><img src="usuario-v6/img/bto-innova.png" alt="BTo Innova, Soluciones"></div>
   <div class="note">Toca la pantalla para continuar</div>
 </div>
 <!-- Precargar la voz de MercaDate ya en el splash: baja el modelo neuronal a

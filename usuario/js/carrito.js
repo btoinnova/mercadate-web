@@ -273,6 +273,7 @@ window.Carrito = (function () {
         <div class="cart-summary-meta">${data.total_items} producto${data.total_items !== 1 ? 's' : ''} · ${data.comercios.length} comercio${data.comercios.length !== 1 ? 's' : ''}</div>
       </div>
       <button class="cart-clear-btn" data-flag="delivery" onclick="Delivery.misPedidos()">🛵 Mis pedidos</button>
+      <button class="cart-clear-btn" onclick="Delivery.misCitas()">📅 Mis citas</button>
       <button class="cart-clear-btn" onclick="Carrito.vaciar()">🗑 Vaciar</button>
     </div>`;
 

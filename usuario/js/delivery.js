@@ -201,12 +201,14 @@ window.Delivery = (function () {
     const e = ESTADOS[p.estado] || { txt: p.estado, emoji: '•' };
 
     let extra = '';
-    if (p.estado === 'en_camino' && p.qr_token) {
+    const porEntregar = (p.estado === 'listo' && p.tipo === 'retiro') || (p.estado === 'en_camino' && p.qr_token);
+    if (porEntregar && p.codigo) {
       extra = `<div class="dlv-qr">
-        <p>Muestra este código al recibir tu pedido:</p>
+        <p>${p.tipo === 'retiro' ? 'Muestra este código al retirar tu pedido:' : 'Muestra este código al recibir tu pedido:'}</p>
         <div id="dlvQrBox"></div>
-        <small>Código de un solo uso.</small>
-        <button class="dlv-btn" onclick="Delivery.confirmarEntrega(${p.id},'${esc(p.qr_token)}')">Ya recibí mi pedido</button>
+        <div style="font-size:26px;font-weight:800;letter-spacing:4px;margin:8px 0">${esc(p.codigo)}</div>
+        <small>El comercio lo escanea o lo escribe para cerrar tu pedido.</small>
+        ${p.estado === 'en_camino' ? `<button class="dlv-btn" onclick="Delivery.confirmarEntrega(${p.id},'${esc(p.qr_token)}')">Ya recibí mi pedido</button>` : ''}
       </div>`;
     }
     if (p.estado === 'entregado' && !p.calificacion) {
@@ -238,8 +240,8 @@ window.Delivery = (function () {
         </div>
       </div>`;
 
-    if (p.estado === 'en_camino' && p.qr_token && window.QRCode) {
-      try { new QRCode($('dlvQrBox'), { text: p.qr_token, width: 160, height: 160 }); } catch (_) {}
+    if (porEntregar && p.codigo && window.QRCode && $('dlvQrBox')) {
+      try { new QRCode($('dlvQrBox'), { text: p.codigo, width: 160, height: 160 }); } catch (_) {}
     }
     cargarMensajes(p.id);
   }
@@ -309,6 +311,65 @@ window.Delivery = (function () {
 
   function detenerPolling() { if (_timer) { clearInterval(_timer); _timer = null; } }
 
+  // ── Citas (comercios de servicios): reservar y ver mis citas con su código ──
+  let _cita = null;   // { id, nombre, servicios:[{nombre,precio}] } del comercio abierto
+  function prepararCita(c) {
+    _cita = { id: c.id, nombre: c.nombre,
+      servicios: (c.productos || []).filter(p => p.estado !== 'restringido').map(p => ({ nombre: p.nombre, precio: p.precio || 0 })) };
+  }
+  function codigoHtml(codigo) {
+    return `<div class="dlv-qr"><div class="dlv-qrbox"></div>
+      <div style="font-size:26px;font-weight:800;letter-spacing:4px;margin:8px 0">${esc(codigo)}</div>
+      <small>Muestra este código al llegar: el comercio lo escanea o lo escribe.</small></div>`;
+  }
+  function pintarQr(el, texto) { if (window.QRCode && el) { try { new QRCode(el, { text: texto, width: 160, height: 160 }); } catch (_) {} } }
+
+  function reservarCita() {
+    if (!_cita) return;
+    abrir('Reservar cita');
+    const opts = _cita.servicios.length
+      ? _cita.servicios.map((s, i) => `<option value="${i}">${esc(s.nombre)}${s.precio ? ' · ' + clp(s.precio) : ''}</option>`).join('')
+      : '';
+    const ahora = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+    $('dlvBody').innerHTML = `
+      <div class="dlv-local">📍 ${esc(_cita.nombre || '')}</div>
+      ${opts ? `<label class="dlv-sub">Servicio</label><select id="citaServ">${opts}</select>`
+             : `<label class="dlv-sub">Servicio</label><input id="citaServTxt" maxlength="120" placeholder="¿Qué servicio necesitas?">`}
+      <label class="dlv-sub">Fecha y hora</label><input id="citaFecha" type="datetime-local" min="${ahora}">
+      <label class="dlv-sub">Notas (opcional)</label><textarea id="citaNotas" maxlength="300"></textarea>
+      <button class="dlv-btn" onclick="Delivery.confirmarCita()">Reservar</button>
+      <div class="dlv-msg" id="citaMsg"></div>`;
+  }
+
+  async function confirmarCita() {
+    const msg = $('citaMsg');
+    const sel = $('citaServ');
+    const s = sel ? _cita.servicios[parseInt(sel.value)] : { nombre: ($('citaServTxt').value || '').trim(), precio: 0 };
+    const fecha = $('citaFecha').value;
+    if (!s || !s.nombre || !fecha) { msg.innerHTML = '<span class="dlv-err">Elige el servicio y la fecha y hora.</span>'; return; }
+    msg.textContent = 'Reservando…';
+    const r = await Api.post('/local/' + _cita.id + '/citas', { servicio: s.nombre, precio: s.precio, fecha_hora: fecha, notas: ($('citaNotas').value || '').trim() });
+    if (!r.ok || !r.data.success) { msg.innerHTML = `<span class="dlv-err">${esc((r.data && r.data.message) || 'No se pudo reservar.')}</span>`; return; }
+    $('dlvBody').innerHTML = `<div class="dlv-estado"><span class="dlv-emoji">📅</span><b>Cita reservada</b></div>
+      <div class="dlv-sub">${esc(s.nombre)} · ${esc(fecha.replace('T', ' '))}</div>${codigoHtml(r.data.codigo)}`;
+    pintarQr($('dlvBody').querySelector('.dlv-qrbox'), r.data.codigo);
+  }
+
+  async function misCitas() {
+    abrir('Mis citas');
+    $('dlvBody').innerHTML = '<div class="dlv-load">Cargando…</div>';
+    const r = await Api.get('/citas');
+    const lista = (r.data && r.data.citas) || [];
+    if (!lista.length) { $('dlvBody').innerHTML = '<div class="dlv-load">Aún no tienes citas.</div>'; return; }
+    const EST = { agendada: '🟡 Agendada', confirmada: '🔵 Confirmada', atendida: '✅ Atendida', cancelada: '⚪ Cancelada', no_asistio: '❌ No asistió' };
+    $('dlvBody').innerHTML = lista.map(c => `<div class="dlv-resumen" style="margin-bottom:12px">
+      <div class="dlv-local">📍 ${esc(c.local_nombre || '')}</div>
+      <div class="dlv-sub">${esc(c.servicio)} · ${esc(String(c.fecha_hora).replace('T', ' '))} · ${EST[c.estado] || esc(c.estado)}</div>
+      ${(c.estado === 'agendada' || c.estado === 'confirmada') && c.codigo ? codigoHtml(c.codigo) : ''}</div>`).join('');
+    const cajas = $('dlvBody').querySelectorAll('.dlv-qrbox');
+    lista.filter(c => (c.estado === 'agendada' || c.estado === 'confirmada') && c.codigo).forEach((c, i) => pintarQr(cajas[i], c.codigo));
+  }
+
   return { abrirCheckout, elegirTipo, usarMiUbicacion, confirmar, seguir,
-           enviarMsg, confirmarEntrega, setEstrellas, calificar, misPedidos, cerrar };
+           enviarMsg, confirmarEntrega, setEstrellas, calificar, misPedidos, cerrar, prepararCita, reservarCita, confirmarCita, misCitas };
 })();

@@ -685,3 +685,19 @@ tbody td { padding: 14px 16px; vertical-align: middle; }
 .dlv-msg-form { display: flex; gap: 8px; margin-top: 10px; }
 .dlv-msg-form input { flex: 1; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border);
   background: var(--bg); color: var(--text); font-size: 14px; }
+
+/* Letra de títulos por rubro (mismo estilo en los tres; solo cambia la tipografía).
+   Gastronomía = Lobster (La Nonna). Productos y servicios mantienen la letra base hasta definir una genérica. */
+@font-face { font-family: 'Lobster'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(../../vendor/fonts/lobster-400.woff2) format('woff2'); }
+.rubro-gastronomia .page-header h2 { font-family: 'Lobster', var(--fh), cursive; font-weight: 400; letter-spacing: .2px; }
+/* El escáner de código de barras solo aplica a productos */
+.rubro-gastronomia .cd-accion-rapida, .rubro-servicios .cd-accion-rapida { display: none; }
+
+/* Delivery: demora y campo de código */
+.dlv-demorado { border-color: var(--err); }
+.dlv-codigo { width: 150px; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 14px; letter-spacing: 2px; text-transform: uppercase; }
+
+/* Ítem de menú oculto por rubro (gana al display:flex!important de la V6) */
+.nav-btn.nav-oculto { display: none !important; }

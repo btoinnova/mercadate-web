@@ -2100,7 +2100,7 @@
 
   const MODO_ICON = {
     almacen:'🛒', supermercado:'🏪', farmacia:'💊',
-    restaurante:'🍽️', mascota:'🐾'
+    restaurante:'🍽️', servicio:'🤲', mascota:'🐾'
   };
 
   const CATS_PRODUCTO = {
@@ -2167,6 +2167,14 @@
     mascota:      ['mascota','pet','veterinaria','animales','zoo','grooming','baño','adiestramiento','hotel','cuidador','paseador'],
   };
 
+  // Pestaña → tipo de local (tipo_negocio). Si el local no trae tipo, se usa la categoría como antes.
+  const TIPO_MODO = { almacen: ['productos'], servicio: ['servicios'], restaurante: ['gastronomia', 'consumo'] };
+  function coincideModo(local) {
+    const t = TIPO_MODO[state.mode];
+    if (!t || !local.tipo_negocio) return null;
+    return t.includes(local.tipo_negocio) || t.includes(local.rubro_secundario);
+  }
+
   function normalize(str) {
     return (str || '').toLowerCase()
       .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -2200,7 +2208,8 @@
         .filter(local => local.aprobado === true)
         .filter(local => {
           const catLocalNorm = normalize(local.categoria || '');
-          const match = !cats.length || cats.some(c => catLocalNorm.includes(normalize(c))) || state.mode === 'almacen';
+          const porTipo = coincideModo(local);
+          const match = porTipo !== null ? porTipo : (!cats.length || cats.some(c => catLocalNorm.includes(normalize(c))) || state.mode === 'almacen');
           if (!match) console.warn('❌ Filtrado por categoría:', local.nombre, 'categoría:', local.categoria);
           return match;
         })
@@ -2737,12 +2746,13 @@
     // Info strip: SOLO horario (teléfono y mapa eliminados)
     const strip = document.getElementById('cdpInfoStrip');
     if (strip) {
-      if (comercio.horario) {
-        strip.innerHTML = `<span class="cdp-info-item">🕐 ${comercio.horario}</span>`;
-        strip.style.display = 'flex';
-      } else {
-        strip.style.display = 'none';
-      }
+      const esServ = comercio.tipo_negocio === 'servicios' || comercio.rubro_secundario === 'servicios';
+      if (esServ && window.Delivery) Delivery.prepararCita(comercio);
+      const partes = [];
+      if (comercio.horario) partes.push(`<span class="cdp-info-item">🕐 ${comercio.horario}</span>`);
+      if (esServ) partes.push(`<button type="button" class="cdp-info-item" style="cursor:pointer;font-weight:700" onclick="Delivery.reservarCita()">📅 Reservar cita</button>`);
+      strip.innerHTML = partes.join('');
+      strip.style.display = partes.length ? 'flex' : 'none';
     }
 
     const nProd = (comercio.productos||[]).length;
@@ -2961,7 +2971,8 @@
         if (local.aprobado !== true) return;
 
         const catLocalNorm = normalize(local.categoria || '');
-        const matchCat = !cats.length || cats.some(c => catLocalNorm.includes(normalize(c))) || state.mode === 'almacen';
+        const porTipo = coincideModo(local);
+        const matchCat = porTipo !== null ? porTipo : (!cats.length || cats.some(c => catLocalNorm.includes(normalize(c))) || state.mode === 'almacen');
         if (!matchCat) return;
 
         // ▶ Filtros de zona aplicados a TODO comercio (independiente del producto)
@@ -3012,7 +3023,19 @@
           return matchText && matchCatProd;
         });
 
-        if (!prods.length) return;
+        // Sin producto que coincida, pero el texto describe al local (nombre o categoría): se muestra el local.
+        const nT = normalize(textoLower);
+        const matchLocal = nT.length >= 3 && (normalize(local.nombre).includes(nT) || normalize(local.categoria).includes(nT));
+        if (!prods.length && !matchLocal) return;
+        if (!prods.length && matchLocal) {
+          const dM = (local.lat && local.lng && state.gpsActive)
+            ? calcularDistancia(state.lat, state.lng, parseFloat(local.lat), parseFloat(local.lng)) : 0;
+          if (state.gpsActive && local.lat && local.lng && dM > currentRadius && !(fComuna || fRegion)) return;
+          resultados.push({ id: local.id, nombre: local.nombre, precio: null, producto: null, local_id: local.id,
+            direccion: local.direccion || local.comuna || '', lat: parseFloat(local.lat) || null, lng: parseFloat(local.lng) || null,
+            distanciaM: dM, region: local.region || '', comuna: local.comuna || '', comercioId: 'local_' + local.id, productos });
+          return;
+        }
 
         const distanciaM = (local.lat && local.lng && state.gpsActive)
           ? calcularDistancia(state.lat, state.lng, parseFloat(local.lat), parseFloat(local.lng))

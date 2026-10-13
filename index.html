@@ -13,8 +13,8 @@
 -->
 <html lang="es">
 <head>
-  <script>window.MD_APP_VERSION = 9;</script>
-  <script src="beta-shim.js?v=9"></script>
+  <script>window.MD_APP_VERSION = 11;</script>
+  <script src="beta-shim.js?v=11"></script>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes, viewport-fit=cover"/>
   <meta name="theme-color" content="#0B0D13"/>
@@ -48,7 +48,7 @@
   <!-- V6: diseño del panel (única maqueta desde 04-sep-2026, ver NOTA arriba) -->
   <link rel="stylesheet" href="usuario-v6/css/v6.css?v=20260927-formal"/>
   <!-- V6: capa de conexión mínima (oculta legacy + estiliza lo que genera app.js) -->
-  <link rel="stylesheet" href="usuario-v6/css/v6-layout.css?v=20260904-fuelbar"/>
+  <link rel="stylesheet" href="usuario-v6/css/v6-layout.css?v=20261013-flot"/>
   <!-- V6: capa formal Día/Noche (maqueta 27-sep-2026), siempre la última -->
   <link rel="stylesheet" href="usuario-v6/css/v6-formal.css?v=20260927-sheet2"/>
 
@@ -396,10 +396,9 @@ document.addEventListener('DOMContentLoaded', function() {
        y usuario-skin.js (.category-nav) — solo se le agrega la clase visual v6. -->
   <nav class="category-nav md-cat-nav-v6" id="catNav" aria-label="Categorías">
     <button class="cat-tab" data-cat="combustible">Combustibles</button>
-    <button class="cat-tab proximamente" data-cat="almacen" disabled>Almacenes<span class="cat-soon">Próximamente</span></button>
-    <button class="cat-tab proximamente" data-cat="servicio" disabled>Servicios<span class="cat-soon">Próximamente</span></button>
-    <button class="cat-tab proximamente" data-cat="restaurante" disabled>Gastronomía<span class="cat-soon">Próximamente</span></button>
-    <button class="cat-tab proximamente" data-cat="mascota" disabled>Mascotas<span class="cat-soon">Próximamente</span></button>
+    <button class="cat-tab" data-cat="almacen">Almacenes</button>
+    <button class="cat-tab" data-cat="servicio">Servicios</button>
+    <button class="cat-tab" data-cat="restaurante">Gastronomía</button>
   </nav>
 
   <!-- Carrito: función real Carrito.abrir(), badge espejo de #cartBadge -->
@@ -763,7 +762,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <script src="usuario/js/voz-mercadate.js?v=20260702-fix-callback"></script>
 <script src="usuario/js/voz-calibracion.js?v=20260621-cl"></script>
 <script src="usuario/js/lila-demo.js?v=20260622-interactivo"></script>
-<script src="usuario/js/app.js?v=20260927-osm"></script>
+<script src="usuario/js/app.js?v=20261013-busq"></script>
 
 <!-- Service Worker: offline + voz cacheada (web y APK) -->
 <script>
@@ -1195,9 +1194,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
 <!-- Módulo Mi Cuenta -->
 <script src="usuario/js/micuenta.js?v=20260701-tema-auto"></script>
-<script src="usuario/js/carrito.js?v=20260721-flags2"></script>
+<script src="usuario/js/carrito.js?v=20261013-cita"></script>
 <script src="vendor/js/qrcode.min.js?v=20260628-vendor"></script>
-<script src="usuario/js/delivery.js?v=20260721-dlv1"></script>
+<script src="usuario/js/delivery.js?v=20261013-cita"></script>
 <script>
 window.abrirPopupLegal = function (url, titulo) {
   var ov = document.getElementById('mdLegalPopup');
@@ -1284,7 +1283,7 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerr
 <script src="usuario-v6/usuario-skin.js?v=20260629-rail-fix2"></script>
 
 <!-- V6 (clon de migración): capa de interacción del layout -->
-<script src="usuario-v6/js/v6-layout.js?v=20260927-sheet4"></script>
+<script src="usuario-v6/js/v6-layout.js?v=20261013-busq"></script>
 
 <!-- Consentimiento de datos (Ley 21.719): aparece UNA sola vez, recién
      después de entrar a la app (evento sesion-lista, tras login/registro

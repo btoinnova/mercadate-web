@@ -31,14 +31,14 @@ header.header-legacy-hidden{ display: none !important; }
    dispara .click() en el chip real (mismo patrón que el resto del archivo,
    no duplica lógica). Base: web/preview-v6/css/v6-conexion.css. */
 .md-fuel-bar{
-  position:absolute; top:64px; left:50%; transform:translateX(-50%); z-index:850;
+  position:absolute; top:8px; left:50%; transform:translateX(-50%); z-index:850;
   display:flex; gap:4px; padding:5px; border-radius:100px;
   background:rgba(24,199,206,.14); border:1px solid rgba(24,199,206,.35);
   backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
 }
 .md-fuel-bar[hidden]{ display:none; }
 .fuel-type-btn{
-  padding:7px 14px; border-radius:100px; font-size:12px; font-weight:700;
+  min-height:34px; padding:6px 12px; border-radius:100px; font-size:12px; font-weight:700;
   color:var(--calipso); background:transparent; border:none; cursor:pointer;
 }
 .fuel-type-btn.active{ background:var(--accent); color:#1a1200; }
@@ -130,3 +130,8 @@ header.header-legacy-hidden{ display: none !important; }
 .cat-tab.proximamente{ opacity:.55; cursor:not-allowed; flex-direction:column; gap:1px; padding:6px 10px; }
 .cat-tab.proximamente .cat-soon{ font-size:8px; font-weight:800; letter-spacing:.4px; color:var(--accent); text-transform:uppercase; }
 .cat-tab.proximamente:hover{ background:transparent; }
+
+/* Botones flotantes del mapa (📍 ubicación + zoom): arriba a la izquierda, en vez de abajo,
+   para que el panel inferior y el borde de abajo del mapa queden despejados. */
+.md-map-v6 .leaflet-bottom.leaflet-left{ top:8px; bottom:auto; }
+.md-map-v6 .leaflet-bottom.leaflet-left .leaflet-control{ margin-bottom:6px; }

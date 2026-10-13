@@ -7,14 +7,15 @@
 -->
 <html lang="es">
 <head>
-  <script>window.MD_APP_VERSION = 10;</script>
-  <script src="beta-shim.js?v=10"></script>
+  <script>window.MD_APP_VERSION = 12;</script>
+  <script src="beta-shim.js?v=12"></script>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>UBYCo — Portal Comercio</title>
 <link rel="stylesheet" href="vendor/fonts/fonts.css?v=20260628-vendor"/>
-<link rel="stylesheet" href="comercio/css/styles.css?v=20260721-dlv1"/>
+<link rel="stylesheet" href="comercio/css/styles.css?v=20261013-nav"/>
 <link rel="stylesheet" href="comercio-v6/css/comercio-formal.css?v=20260929-icono"/>
+<link rel="stylesheet" href="comercio-v6/css/comercio-nonna.css?v=20261013-nonna"/>
 <script>
   // Tema V6: Día (formal tipo MKT) por defecto · Noche = slate-navy formal.
   // localStorage envuelto: en contextos restringidos tira SecurityError y
@@ -392,6 +393,7 @@
         <!-- Menú plano (sin acordeón, estilo MiniMkt): Pedidos junto a Inicio -->
         <button class="nav-btn active" id="nav-cdashboard" onclick="app.mostrar('cdashboard')"><svg class="cv6-ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z"/></svg>Inicio</button>
         <button class="nav-btn" id="nav-delivery" data-flag="delivery" onclick="app.mostrar('delivery')"><svg class="cv6-ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6h3l3 7M5.5 17.5L9 9h6l3.5 8.5"/></svg>Pedidos</button>
+        <button class="nav-btn nav-oculto" id="nav-servicios" onclick="app.mostrar('servicios')"><svg class="cv6-ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6h3l3 7M5.5 17.5L9 9h6l3.5 8.5"/></svg>Agenda</button>
         <button class="nav-btn" id="nav-productos" onclick="app.mostrar('productos')"><svg class="cv6-ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/></svg>Inventario</button>
         <button class="nav-btn" id="nav-alertas" onclick="app.mostrar('alertas')">
           <svg class="cv6-ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>Alertas <span id="alertasBadge" class="badge-alert">0</span>
@@ -663,6 +665,31 @@
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section id="servicios" class="section">
+        <div class="page-header"><h2>Agenda</h2><p>Citas de tu local de servicios. Agenda, confirma y marca cada atención.</p></div>
+        <div class="card">
+          <h3 style="margin-top:0">Agendar cita</h3>
+          <div class="dlv-grid">
+            <div><label>Servicio</label><input id="srvServicio" maxlength="120" placeholder="Ej: Corte de pelo"></div>
+            <div><label>Precio ($)</label><input id="srvPrecio" type="number" min="0"></div>
+            <div><label>Duración (min)</label><input id="srvDuracion" type="number" min="5" max="480" placeholder="30"></div>
+            <div><label>Fecha y hora</label><input id="srvFecha" type="datetime-local"></div>
+            <div><label>Cliente</label><input id="srvCliente" maxlength="80"></div>
+            <div><label>Teléfono</label><input id="srvTel" maxlength="30"></div>
+            <div class="dlv-wide"><label>Notas</label><input id="srvNotas" maxlength="300"></div>
+          </div>
+          <div class="dlv-acciones"><button class="btn btn-primary" onclick="cservicios.agendar()">Agendar</button></div>
+        </div>
+        <div class="card"><div class="dlv-kpis" id="srvStats"></div></div>
+        <div class="card">
+          <div class="dlv-tabs">
+            <button class="dlv-tab active" data-filtro="activos"   onclick="cservicios.filtrar('activos',this)">Próximas</button>
+            <button class="dlv-tab"        data-filtro="historial" onclick="cservicios.filtrar('historial',this)">Historial</button>
+          </div>
+          <div id="srvCitas"><div class="dlv-empty">Cargando…</div></div>
         </div>
       </section>
 
@@ -1363,7 +1390,7 @@
 <script src="js/flags.js?v=20260721-flags3"></script>
 <script src="comercio/js/api.js?v=20260612-bearer"></script>
 <script src="js/onboarding.js?v=20260628-onb4"></script>
-<script src="comercio/js/app.js?v=20260928-plan"></script>
+<script src="comercio/js/app.js?v=20261013-nav2"></script>
 <script src="comercio/js/auth.js?v=20260612-tyc"></script>
 <script src="comercio/js/locales.js?v=20260610-fix"></script>
 <script src="comercio/js/productos.js?v=20260929-icono"></script>
@@ -1372,7 +1399,8 @@
 <script src="comercio/js/cuenta.js?v=20260610-fix"></script>
 <script src="comercio/js/mensajes.js?v=20260610-fix"></script>
 <script src="comercio/js/dashboard.js?v=20260929-icono"></script>
-<script src="comercio/js/delivery.js?v=20260721-dlv1"></script>
+<script src="comercio/js/delivery.js?v=20261013-cod"></script>
+<script src="comercio/js/servicios.js?v=20261013-srv2"></script>
 <script src="vendor/js/html5-qrcode.min.js?v=20260628-vendor"></script>
 <script src="comercio-v6/js/escaner-stock.js?v=20260929-icono"></script>
 <script>

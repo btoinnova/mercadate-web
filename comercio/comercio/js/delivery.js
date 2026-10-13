@@ -142,10 +142,11 @@ window.cdelivery = (function () {
       const items = (p.items || []).length;
       const noLeidos = p.no_leidos_comercio > 0
         ? `<span class="dlv-badge">${p.no_leidos_comercio}</span>` : '';
+      const dem = demora(p);
       return `
-        <div class="dlv-card">
+        <div class="dlv-card${dem ? ' dlv-demorado' : ''}">
           <div class="dlv-card-top">
-            <b>#${p.id} · ${e.emoji} ${e.txt}</b>
+            <b>#${p.id} · ${e.emoji} ${e.txt}${dem ? ` <span class="dlv-badge">⏰ ${dem} min</span>` : ''}</b>
             <span class="dlv-tipo">${p.tipo === 'retiro' ? '🏪 Retiro' : '🛵 Delivery'}</span>
           </div>
           <div class="dlv-card-body">
@@ -163,6 +164,44 @@ window.cdelivery = (function () {
     }).join('');
   }
 
+  // Alerta de demora (modelo La Nonna): minutos en el estado actual si pasan del límite de ese proceso.
+  const LIMITE_MIN = { pendiente: 10, confirmado: 30, en_preparacion: 30, listo: 15, en_camino: 45 };
+  const FECHA_DE = { pendiente: 'fecha_creacion', confirmado: 'fecha_confirmado', en_preparacion: 'fecha_preparacion',
+                     listo: 'fecha_preparacion', en_camino: 'fecha_camino' };
+  function demora(p) {
+    const lim = LIMITE_MIN[p.estado]; const f = p[FECHA_DE[p.estado]];
+    if (!lim || !f) return 0;
+    const min = Math.floor((Date.now() - new Date(String(f).replace(' ', 'T') + 'Z').getTime()) / 60000);
+    return min > lim ? min : 0;
+  }
+
+  // Entrega/retiro: el comercio ingresa (o escanea) el código que muestra el cliente.
+  async function entregar(id, codigo) {
+    const cod = codigo || ($('dlvCod' + id) || {}).value || '';
+    if (!cod.trim()) return toast('Ingresa el código del cliente.', 'err');
+    const r = await api.post('/comercio/pedidos/' + id + '/entregar', { codigo: cod });
+    if (r.ok && r.data.success) { toast('Pedido entregado.', 'ok'); cargarPedidos(); return true; }
+    toast((r.data && r.data.message) || 'No se pudo entregar.', 'err');
+    return false;
+  }
+
+  let _scan = null;
+  async function escanear(id) {
+    if (!window.Html5Qrcode) return toast('El escáner no está disponible aquí: escribe el código.', 'err');
+    const ov = document.createElement('div');
+    ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px';
+    ov.innerHTML = '<div id="dlvScan" style="width:min(340px,90vw)"></div><button class="btn btn-ghost" id="dlvScanX">Cancelar</button>';
+    document.body.appendChild(ov);
+    const cerrar = async () => { try { if (_scan) { await _scan.stop(); } } catch (_) {} _scan = null; ov.remove(); };
+    $('dlvScanX').onclick = cerrar;
+    try {
+      _scan = new Html5Qrcode('dlvScan');
+      await _scan.start({ facingMode: 'environment' }, { fps: 10, qrbox: 220 }, async (txt) => {
+        await cerrar(); entregar(id, txt);
+      });
+    } catch (e) { await cerrar(); toast('No se pudo abrir la cámara: escribe el código.', 'err'); }
+  }
+
   // Botones según el estado actual (espejo de la máquina de estados del servidor).
   function botonesDe(p) {
     const b = [];
@@ -175,8 +214,10 @@ window.cdelivery = (function () {
       b.push(p.tipo === 'retiro'
         ? `<button class="btn btn-sm btn-primary" onclick="cdelivery.estado(${p.id},'listo')">📦 Listo para retiro</button>`
         : `<button class="btn btn-sm btn-primary" onclick="cdelivery.estado(${p.id},'en_camino')">🛵 En camino</button>`);
-    } else if (p.estado === 'en_camino') {
-      b.push('<span class="dlv-hint">El cliente confirma con el QR al recibir.</span>');
+    } else if (p.estado === 'listo' || p.estado === 'en_camino') {
+      b.push(`<input class="dlv-codigo" id="dlvCod${p.id}" maxlength="9" placeholder="Código" autocomplete="off" autocapitalize="characters">
+        <button class="btn btn-sm btn-primary" onclick="cdelivery.entregar(${p.id})">${p.tipo === 'retiro' ? '🏪 Entregar (retiro)' : '✅ Entregar'}</button>
+        <button class="btn btn-sm" onclick="cdelivery.escanear(${p.id})">📷 Escanear</button>`);
     }
     return b.join('');
   }
@@ -259,5 +300,5 @@ window.cdelivery = (function () {
   function detenerPolling() { if (_timer) { clearInterval(_timer); _timer = null; } }
 
   return { cargar, guardarConfig, cargarPedidos, filtrar, confirmar, rechazar, estado,
-           abrirChat, enviarMsg, detenerPolling };
+           abrirChat, enviarMsg, detenerPolling, entregar, escanear };
 })();

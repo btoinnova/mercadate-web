@@ -268,6 +268,58 @@
     card.addEventListener('keydown', function (e) { if (e.key === 'Enter') card.click(); });
   }
 
+  /* ═══════════ Búsqueda general (barra del header) ═══════════
+     Una sola barra para los rubros: combustible (bencina/gasolina, diésel, parafina/kerosene)
+     o lo que ofrece cada local. Sin categoría elegida, el rubro sale de lo que hay en los locales
+     (/api/buscar-productos devuelve tipo_negocio); con categoría elegida se busca dentro de ella. */
+  function normTxt(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim(); }
+  function interpretarCombustible(texto) {
+    var n = normTxt(texto);
+    var palabra = /\b(combustibles?|bencinas?|gasolinas?|nafta|diesel|petroleo|gasoil|parafina|kerosene|keroseno|kerosen)\b/.test(n);
+    if (!palabra && !/^(93|95|97)$/.test(n)) return null;
+    var tipo = '';
+    if (/\b(diesel|petroleo|gasoil)\b/.test(n)) tipo = 'DI';
+    else if (/\b(parafina|kerosene|keroseno|kerosen)\b/.test(n)) tipo = 'KE';
+    else { var m = n.match(/\b(93|95|97)\b/); if (m) tipo = m[1]; }
+    return { tipo: tipo };
+  }
+  var RUBRO_TAB = { productos: 'almacen', servicios: 'servicio', gastronomia: 'restaurante', consumo: 'restaurante' };
+  function tabActiva() { var t = document.querySelector('.cat-tab.active'); return t ? t.dataset.cat : null; }
+  function irATab(cat) { var t = document.querySelector('.cat-tab[data-cat="' + cat + '"]'); if (t && tabActiva() !== cat) t.click(); }
+
+  async function busquedaGeneral(texto) {
+    texto = String(texto || '').trim();
+    if (!texto) return;
+    var comb = interpretarCombustible(texto);
+    if (comb) {
+      irATab('combustible');
+      if (comb.tipo) setTimeout(function () {
+        var chip = document.querySelector('.fuel-chip[data-val="' + comb.tipo + '"]'); if (chip) chip.click();
+      }, 250);
+      cerrarBusqueda();
+      return;
+    }
+    var cat = tabActiva();
+    if (!cat || cat === 'combustible') {
+      cat = 'almacen';
+      try {
+        var r = await fetch('/api/buscar-productos?q=' + encodeURIComponent(texto), { credentials: 'same-origin' });
+        var datos = await r.json(), cuenta = {};
+        (datos || []).forEach(function (d) { if (RUBRO_TAB[d.tipo_negocio]) cuenta[d.tipo_negocio] = (cuenta[d.tipo_negocio] || 0) + 1; });
+        var mejor = Object.keys(cuenta).sort(function (a, b) { return cuenta[b] - cuenta[a]; })[0];
+        if (mejor) cat = RUBRO_TAB[mejor];
+      } catch (e) { /* sin red: queda en almacenes */ }
+    }
+    irATab(cat);
+    setTimeout(function () {
+      var inp = $('#productoInput'), btn = $('#btnBuscar');
+      if (inp) inp.value = texto;
+      if (btn) btn.click();
+      cerrarBusqueda();
+    }, 250);
+  }
+  window.v6BusquedaGeneral = busquedaGeneral;
+
   /* ═══════════ Init ═══════════ */
   function init() {
     sheet = $('#bottomSheet');
@@ -292,15 +344,20 @@
 
     // Buscador del header
     var search = $('#headerSearchInput');
-    if (search) search.addEventListener('focus', abrirBusqueda);
+    if (search) {
+      search.addEventListener('focus', abrirBusqueda);
+      search.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); busquedaGeneral(search.value); } });
+    }
 
     // Elegir categoría DEBE revelar el selector de combustible (93/95/97).
     // app.js:687-724 (actualizarUIporModo) solo cambia el display de #fuelRow /
     // #commerceRow, que en V6 viven dentro del overlay: sin esto el usuario
     // toca "Combustibles" y no ve nada. Es el flujo principal de la app.
     // Va en setTimeout(0) para correr DESPUÉS del handler de app.js.
+    // Combustibles NO abre el overlay: el selector 93/95/97/Diésel/Parafina ya está
+    // en #fuelTypeBar sobre el mapa, y el overlay tapaba los botones flotantes.
     $$('.cat-tab').forEach(function (tab) {
-      if (tab.disabled) return;
+      if (tab.disabled || tab.dataset.cat === 'combustible') return;
       tab.addEventListener('click', function () { setTimeout(abrirBusqueda, 0); });
     });
     var cerrar = $('#v6CerrarBusqueda');

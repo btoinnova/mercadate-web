@@ -102,8 +102,29 @@ window.app = (function () {
     if (sec === 'membresia')  cargarPlanes().then(() => membresia.render()); // refresca desde admin
     if (sec === 'cuenta')     cuenta.render();
     if (sec === 'mensajes')   window.mensajes && mensajes.cargar();
+    if (sec === 'servicios')  window.cservicios && cservicios.cargar();
     if (sec === 'delivery')   window.cdelivery && cdelivery.cargar();
     else                      window.cdelivery && cdelivery.detenerPolling();
+  }
+
+  // ── Vocabulario por rubro: mismo módulo para los tres, cambian solo los rótulos ──
+  const VOCAB = {
+    productos:   { nav: 'Inventario', icono: '📦', item: 'Producto', nuevo: 'Agregar nuevo',    buscar: 'Buscar por nombre o marca...', lista: 'Listado', escaner: true  },
+    gastronomia: { nav: 'Carta',      icono: '🍴', item: 'Plato',    nuevo: 'Agregar plato',    buscar: 'Buscar plato...',              lista: 'Mi carta', escaner: false },
+    servicios:   { nav: 'Servicios',  icono: '🤲', item: 'Servicio', nuevo: 'Agregar servicio', buscar: 'Buscar servicio...',           lista: 'Mis servicios', escaner: false },
+  };
+  function aplicarVocabulario(tipo) {
+    const v = VOCAB[tipo] || VOCAB.productos;
+    const nav = $('nav-productos');
+    if (nav) {
+      const tn = [...nav.childNodes].reverse().find(n => n.nodeType === 3 && n.textContent.trim());
+      if (tn) tn.textContent = (nav.querySelector('svg') ? '' : v.icono + ' ') + v.nav;
+    }
+    const btn = $('btnNuevoProd'); if (btn) btn.textContent = (btn.textContent.includes('➕') ? '➕ ' : '') + v.nuevo;
+    const b = $('busqueda'); if (b) b.placeholder = v.buscar;
+    const th = document.querySelector('#productos thead th'); if (th) th.textContent = v.item;
+    const h3 = document.querySelector('#productos .card h3'); if (h3) h3.textContent = v.lista;
+    const esc = $('cv6BtnEscanear'); if (esc) esc.style.display = v.escaner ? '' : 'none';
   }
 
   // ── Refresca UI cuando cambia el local activo o sus productos ────────────
@@ -115,6 +136,15 @@ window.app = (function () {
     const cupoMax = cupoEfectivo(local);
     const habilitados = (local.productos || []).filter(p => p.estado === 'habilitado').length;
     const perc = cupoMax === Infinity ? 100 : Math.min((habilitados / cupoMax) * 100, 100);
+
+    // Módulo por rubro: Agenda solo en servicios; la clase rubro-* fija la letra de los títulos
+    const esServ = local.tipo_negocio === 'servicios' || local.rubro_secundario === 'servicios';
+    const navSrv = $('nav-servicios'); if (navSrv) navSrv.classList.toggle('nav-oculto', !esServ);
+    // Servicios puro no tiene delivery ni retiro: se oculta Pedidos (con rubro secundario de productos/gastronomía sí lo tiene).
+    const sinPedidos = local.tipo_negocio === 'servicios' && !['productos', 'gastronomia'].includes(local.rubro_secundario);
+    const navPed = $('nav-delivery'); if (navPed) navPed.classList.toggle('nav-oculto', sinPedidos);
+    aplicarVocabulario(local.tipo_negocio || 'productos');
+    ['productos', 'servicios', 'gastronomia'].forEach(r => document.body.classList.toggle('rubro-' + r, (local.tipo_negocio || 'productos') === r));
 
     // Sidebar
     $('sideLocalName').textContent = `📍 ${local.nombre} · ${local.comuna || '—'}`;

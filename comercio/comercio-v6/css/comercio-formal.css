@@ -36,6 +36,7 @@ html.cv6-dia .cv6-tema-btn .cv6-tema-noche{display:inline}
 
 /* Encabezados de página y tarjetas */
 .page-header h2{font-size:22px!important;font-weight:800!important;letter-spacing:-.4px}
+.rubro-gastronomia .page-header h2{font-weight:400!important;letter-spacing:.2px;font-size:26px!important}
 .card,.stat-box,.local-card,.cuenta-card,.plan-card{border-radius:14px!important;box-shadow:none!important}
 .stat-val{font-weight:800!important;letter-spacing:-.6px}
 .stat-lbl{font-size:11px!important;font-weight:600!important;text-transform:uppercase;letter-spacing:.4px}

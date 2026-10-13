@@ -1,0 +1,69 @@
+/* PLATAFORMA : Comercio V6 — paleta La Nonna (modelo de gastronomía) para TODOS los rubros
+   Se carga DESPUÉS de comercio-formal.css. Productos, servicios y gastronomía se ven igual;
+   solo cambia la letra de los títulos (ver .rubro-* en /comercio/css/styles.css).
+   Fuente de colores: Proyectos\Delivery La Nonna\public\comun\tema.css
+   marino #14204A · naranja #F59A1B · fondo #F4F6FA · borde #E3E7EF · suave #5B6779 */
+
+html.cv6-dia{
+  --bg:#F4F6FA; --surface:#FFFFFF; --surface2:#F4F6FA; --card:#FFFFFF;
+  --border:#E3E7EF; --accent:#F59A1B; --accent-light:#FFF3DF;
+  --calipso:#D98A14; --violet:#14204A;
+  --text:#14204A; --muted:#5B6779;
+  --ok:#2E7D32; --err:#C62828; --warn:#9A5B00;
+  --green-bg:#E6F4E8; --green-tx:#2E7D32;
+  --yellow-bg:#FFF1D6; --yellow-tx:#9A5B00;
+  --red-bg:#FBE9E9; --red-tx:#C62828;
+}
+
+/* Fondos */
+html.cv6-dia body,html.cv6-dia .main{background:#F4F6FA!important;color:#14204A!important}
+html.cv6-dia .sidebar{background:#FFFFFF!important}
+html.cv6-dia #loginScreen,html.cv6-dia #registerScreen,
+html.cv6-dia #selectLocalScreen,html.cv6-dia #resetScreen{background:#F4F6FA!important}
+
+/* Marca */
+html.cv6-dia .logo,html.cv6-dia .login-header .logo-txt{color:#14204A!important}
+html.cv6-dia .logo em,html.cv6-dia .login-header .logo-txt em{color:#F59A1B!important}
+html.cv6-dia .logo-context{color:#5B6779!important}
+
+/* Menú lateral */
+html.cv6-dia .nav-btn{color:#5B6779!important}
+html.cv6-dia .nav-btn:hover{background:#F4F6FA!important;color:#14204A!important}
+html.cv6-dia .nav-btn.active{background:#FFF3DF!important;color:#14204A!important;box-shadow:inset 3px 0 0 #F59A1B!important}
+html.cv6-dia .side-preview-btn{border-color:#E3E7EF!important;color:#14204A!important}
+
+/* Tarjetas: borde suave + sombra de La Nonna */
+html.cv6-dia .card,html.cv6-dia .stat-box,html.cv6-dia .local-card,html.cv6-dia .cuenta-card,
+html.cv6-dia .plan-card,html.cv6-dia .modal,html.cv6-dia .login-card,html.cv6-dia .cd-kpi-card,
+html.cv6-dia .local-item{
+  background:#FFFFFF!important;border:1px solid #E3E7EF!important;color:#14204A;
+  box-shadow:0 1px 2px rgba(20,32,74,.06),0 4px 14px rgba(20,32,74,.06)!important}
+html.cv6-dia .local-item:hover{border-color:#F59A1B!important}
+html.cv6-dia .cd-kpi-value,html.cv6-dia .plan-card-nombre,html.cv6-dia .plan-card-precio,html.cv6-dia tbody td{color:#14204A!important}
+html.cv6-dia .cd-kpi-label,html.cv6-dia .cd-kpi-sub,html.cv6-dia .plan-card-cupo{color:#5B6779!important}
+html.cv6-dia .plan-card.actual{border:2px solid #F59A1B!important}
+
+/* Botones: principal naranja con texto marino, secundario blanco con borde (como .btn-p / .btn-s) */
+html.cv6-dia .btn{min-height:44px;border-radius:10px!important}
+html.cv6-dia .btn-sm{min-height:38px}
+html.cv6-dia .btn-primary,html.cv6-dia #tycBtnCom{background:#F59A1B!important;color:#14204A!important;border:0!important}
+html.cv6-dia .btn-primary:hover:not(:disabled){background:#F59A1B!important;filter:brightness(.96);transform:none;box-shadow:none}
+html.cv6-dia .btn-ghost{background:#FFFFFF!important;color:#14204A!important;border:1.5px solid #E3E7EF!important}
+html.cv6-dia .btn-ghost:hover{background:#F4F6FA!important}
+html.cv6-dia .btn-ok{background:#2E7D32!important;color:#FFFFFF!important}
+html.cv6-dia .btn-danger{background:#FFFFFF!important;color:#C62828!important;border:1.5px solid #F0C4C4!important}
+html.cv6-dia .btn-danger:hover{background:#FBE9E9!important;color:#C62828!important}
+html.cv6-dia .btn-warn{background:#FFF1D6!important;color:#9A5B00!important;border:0!important}
+html.cv6-dia .cd-tab.active,html.cv6-dia .cv6-cat-chip.active,html.cv6-dia .dlv-tab.active{
+  background:#F59A1B!important;border-color:#F59A1B!important;color:#14204A!important}
+html.cv6-dia .dlv-kpi b,html.cv6-dia .cd-accion-rapida{color:#14204A}
+
+/* Formularios y tablas */
+html.cv6-dia input,html.cv6-dia select,html.cv6-dia textarea,html.cv6-dia .login-input{border-color:#E3E7EF!important}
+html.cv6-dia input:focus,html.cv6-dia select:focus,html.cv6-dia textarea:focus,html.cv6-dia .login-input:focus{
+  border-color:#F59A1B!important;box-shadow:0 0 0 3px rgba(245,154,27,.18)!important}
+html.cv6-dia label{color:#5B6779}
+html.cv6-dia thead th{background:#F4F6FA!important;color:#5B6779!important;border-bottom:1px solid #E3E7EF!important}
+html.cv6-dia tbody tr{border-bottom:1px solid #E3E7EF!important}
+html.cv6-dia tbody tr:hover{background:#F4F6FA!important}
+html.cv6-dia .modal-overlay{background:rgba(20,32,74,.35)!important}

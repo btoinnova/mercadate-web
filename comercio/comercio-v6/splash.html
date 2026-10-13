@@ -43,6 +43,10 @@
   html.noche .prog i{background:var(--ok)}
   @keyframes p{to{width:100%}}
   @media (prefers-reduced-motion:reduce){.prog i{animation:none;width:100%}}
+  /* By BTo Innova (regla de marca): texto "by" + logo sobre fondo claro, al pie */
+  .by{display:flex;align-items:center;justify-content:center;gap:.5em;margin:10px auto 0;padding:6px 14px;background:#FFFFFF;border-radius:12px;width:max-content}
+  .by span{font:400 15px system-ui,sans-serif;color:#4E5A6C}
+  .by img{height:34px;width:auto}
 </style>
 </head>
 <body>
@@ -69,6 +73,7 @@
 
   <a href="index.html" class="cta">Empezar gratis</a>
   <div class="prog"><i></i></div>
+  <div class="by"><span>by</span><img src="img/bto-innova.png" alt="BTo Innova, Soluciones"></div>
   <div class="note">Toca la pantalla para continuar</div>
 </div>
 <script>
